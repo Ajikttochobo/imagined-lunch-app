@@ -5,10 +5,15 @@
     "vscode": {
       "extensions": [
         "Dart-Code.flutter",
-        "Dart-Code.dart-code"
+        "Dart-Code.dart-code",
+        "dart-code.flutter",
+        "hackatime.hackatime-time-tracker"
       ]
     }
   },
-  "forwardPorts": [8080],
-  "postCreateCommand": "flutter --version"
+  "forwardPorts": [
+    8080
+  ],
+  "postCreateCommand": "flutter --version",
+  "postStartCommand": "if [ -n \"$HACKATIME_API_KEY\" ]; then printf \"[settings]\\napi_url = https://hackatime.hackclub.com/api/hackatime/v1\\napi_key = %s\\nheartbeat_rate_limit_seconds = 30\\n\" \"$HACKATIME_API_KEY\" > ~/.wakatime.cfg; fi"
 }
